@@ -3,47 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anjar &amp; Alna – A Journey Begin</title>
+<title>Anjar & Alna</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Marcellus&display=swap" rel="stylesheet">
 <style>
-  /* =====================================================================
-     PENGATURAN ANIMASI  -  semua kecepatan animasi diatur di blok ini.
-     Semakin BESAR angkanya (dalam detik, "s") = semakin LAMBAT.
-     ===================================================================== */
   :root{
-    /* ---- INTRO AMPLOP (urutan: flap terbuka -> surat naik -> amplop turun) ---- */
-    --intro-flap-delay:.4s;     --intro-flap-duration:1.7s;     /* flap amplop membuka */
-    --intro-letter-delay:1.8s;  --intro-letter-duration:2.2s;   /* surat (page 1) naik */
-    --intro-pocket-delay:3.8s;  --intro-pocket-duration:1.6s;   /* bagian depan amplop turun */
-    --intro-inside-delay:4s;    --intro-inside-duration:1.2s;   /* bagian dalam amplop memudar */
-    --anim-env-pulse:3s;        /* cincin berdenyut di segel */
-    --anim-env-breath:3.6s;     /* tulisan "Ketuk untuk membuka" berkedip */
+    --intro-flap-delay:.4s;     --intro-flap-duration:1.7s;
+    --intro-letter-delay:1.8s;  --intro-letter-duration:2.2s;
+    --intro-pocket-delay:3.8s;  --intro-pocket-duration:1.6s;
+    --intro-inside-delay:4s;    --intro-inside-duration:1.2s;
+    --anim-env-pulse:3s;
+    --anim-env-breath:3.6s;
 
-    /* ---- TOMBOL PLAY: page 1 -> page 2 ---- */
-    --anim-page-out:1.1s;       /* page 1 memudar keluar */
-    --anim-page-in:1.6s;        /* page 2 masuk */
+    --anim-page-out:1.1s;
+    --anim-page-in:1.6s;
 
-    /* ---- PAGE 2: elemen muncul naik (class .rise) ---- */
-    --anim-rise-duration:1.7s;  /* lama tiap elemen muncul */
-    --anim-rise-distance:22px;  /* jarak naiknya */
-    --anim-rise-step:.3s;       /* jeda antar elemen (elemen ke-N mulai N x jeda ini) */
+    --anim-rise-duration:1.7s;
+    --anim-rise-distance:22px;
+    --anim-rise-step:.3s;
 
-    /* ---- PAGE 3-6: elemen muncul saat discroll (class .reveal) ---- */
     --anim-reveal-duration:2.4s;
     --anim-reveal-distance:40px;
     --anim-reveal-ease:cubic-bezier(.22,.61,.36,1);
 
-    /* ---- Piringan hitam & bunga melayang di latar desktop ---- */
-    --anim-vinyl-spin:6s;       /* satu putaran penuh piringan */
-    --anim-float-slow:1.6;      /* pengali kecepatan bunga melayang (1 = normal, makin besar makin lambat) */
+    --anim-vinyl-spin:6s;
+    --anim-float-slow:1.6;
   }
 
   :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
   html,body{margin:0;min-height:100%;background:#fbfdf2 url(Assets/Page1/Background.png) center/cover fixed}
-  /* Kanvas desain 786x1704: lebar mengikuti layar, di desktop dibatasi tinggi layar */
   .stage{width:min(100vw,calc(100svh*786/1704));aspect-ratio:786/1704;container-type:inline-size;position:relative;overflow:hidden;margin-inline:auto;background:url(Assets/Page1/Background.png) center/cover}
   @media (min-width:768px){.stage{box-shadow:0 0 60px rgba(90,110,30,.18)}}
   .abs{position:absolute}
@@ -53,7 +43,6 @@
   .page{width:100%;display:flex;justify-content:center}
   .page[hidden]{display:none}
   #page2{flex-direction:column;align-items:center;justify-content:flex-start}
-  /* Page 3 (di bawah page 2, di-scroll) */
   .stage3{width:100vw;aspect-ratio:786/2004;container-type:inline-size;position:relative;overflow:hidden;background:#2f4a3a url(Assets/Page3/Background.png) center/cover}
   @media (min-width:768px){.stage3{width:min(100vw,calc(100svh*786/1800));box-shadow:0 0 60px rgba(30,40,10,.35)}}
   .btn-map{position:absolute;left:30.15%;top:93.4%;width:40.5%;height:4.4%;border:.3cqw solid #fff;border-radius:999px;color:#fff;background:transparent;font-family:'Marcellus',serif;font-size:5.1cqw;transition:background .2s ease,transform .2s ease}
@@ -80,14 +69,12 @@
   #veil{position:fixed;inset:0;z-index:5;background:#717a3d;opacity:0;pointer-events:none;transition:opacity var(--anim-page-out) ease}
   #veil.on{opacity:1}
   @media (min-width:768px){#veil{display:none}}
-  /* Page 2: mobile = lebar layar (scroll ke bawah); desktop = muat satu layar */
   .stage2{width:100vw;aspect-ratio:786/1800;container-type:inline-size;position:relative;overflow:hidden;background:#717a3d url(Assets/Page2/Bungabackground.png) center top/100% auto repeat-y}
   @media (min-width:768px){.stage2{width:min(100vw,calc(100svh*786/1800));box-shadow:0 0 60px rgba(30,40,10,.35)}}
   @keyframes rise{from{opacity:0;transform:translateY(var(--anim-rise-distance))}to{opacity:1;transform:none}}
   .rise{animation:rise var(--anim-rise-duration) ease both}
   @media (prefers-reduced-motion:reduce){.rise{animation:none}}
 
-  /* ===== Latar sisi kiri-kanan khusus desktop ===== */
   body{--sw:min(100vw,calc(100svh*786/1704))}
   body[data-page="2"]{--sw:min(100vw,calc(100svh*786/1800))}
   .page{position:relative;z-index:1}
@@ -106,8 +93,6 @@
   }
   @media (prefers-reduced-motion:reduce){.fl{animation:none}}
 
-  /* ===== Intro: animasi buka amplop ===== */
-  /* Mobile: amplop menuhin layar (cover). Desktop: seukuran halaman di tengah. */
   :root{--ew:max(100vw,calc(100vh*786/1704));--eh:calc(var(--ew)*1704/786)}
   @media (min-width:768px){:root{--ew:min(100vw,calc(100svh*786/1704))}}
   html.intro,html.intro body{overflow:hidden;height:100%}
@@ -135,7 +120,6 @@
     html.opening .env-flap,html.opening #page1,html.opening .env-pocket,html.opening .env-inside{transition-duration:.25s;transition-delay:0s}
   }
 
-  /* ===== Countdown (di bawah page 5) ===== */
   :root{--font-countdown:'Gilda Display','Marcellus',serif}
   .stage6{width:100vw;aspect-ratio:786/914;container-type:inline-size;position:relative;overflow:hidden;background:#717a3d url(Assets/Ending/Background.png) center/100% 100% no-repeat}
   @media (min-width:768px){.stage6{width:min(100vw,calc(100svh*786/1800));box-shadow:0 0 60px rgba(30,40,10,.35)}}
@@ -143,10 +127,8 @@
   .cd-unit{display:flex;flex-direction:column;align-items:center;min-width:12.5cqw}
   .cd-num{font-family:var(--font-countdown);font-size:8cqw;line-height:1;font-variant-numeric:lining-nums tabular-nums}
   .cd-lbl{font-family:'Marcellus',serif;font-size:2.2cqw;line-height:1;letter-spacing:.14em;text-transform:uppercase;margin-top:1cqw;opacity:.92}
-  /* Titik dua: ukuran & line-height SAMA dengan angka, lalu dinaikkan 0.1em agar tepat di tengah tinggi angka */
   .cd-sep{font-family:var(--font-countdown);font-size:8cqw;line-height:1;opacity:.85;align-self:flex-start;width:2cqw;text-align:center;position:relative;top:-.1em}
 
-  /* ===== Piringan hitam (tombol musik) ===== */
   #vinyl{position:fixed;z-index:30;right:max(14px,calc(50vw - var(--sw)/2 + 14px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4));-webkit-tap-highlight-color:transparent;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
   html.intro #vinyl{opacity:0;pointer-events:none;transform:scale(.6)}
   #vinyl:hover{transform:scale(1.07)}
@@ -176,16 +158,14 @@
       <img class="fl" src="Assets/page3/Bunga1.png" alt="" style="top:90%;left:14%;width:5vw;--r:18deg;--d:12s;--dl:-8s">
     </div>
     <div class="bd-side r">
-      <img class="fl" src="Assets/page1/Bungakecil.png" alt="" style="top:8%;right:30%;width:8vw;--r:10deg;--d:10s;--dl:-2s">
-      <img class="fl" src="Assets/page3/Bunga1.png" alt="" style="top:30%;right:52%;width:6.5vw;--r:-14deg;--d:12s;--dl:-7s">
-      <img class="fl" src="Assets/page1/Bunga2.png" alt="" style="top:53%;right:22%;width:7.5vw;--r:12deg;--d:9s;--dl:-1s">
-      <img class="fl" src="Assets/page1/Bungabesar.png" alt="" style="top:70%;right:50%;width:9vw;--r:7deg;--d:14s;--dl:-5s">
-      <img class="fl" src="Assets/page3/Bunga2.png" alt="" style="top:91%;right:16%;width:5vw;--r:-16deg;--d:11s;--dl:-9s">
+      <img class="fl" src="Assets/Page1/Bungakecil.png" alt="" style="top:8%;right:30%;width:8vw;--r:10deg;--d:10s;--dl:-2s">
+      <img class="fl" src="Assets/Page3/Bunga1.png" alt="" style="top:30%;right:52%;width:6.5vw;--r:-14deg;--d:12s;--dl:-7s">
+      <img class="fl" src="Assets/Page1/Bunga2.png" alt="" style="top:53%;right:22%;width:7.5vw;--r:12deg;--d:9s;--dl:-1s">
+      <img class="fl" src="Assets/Page1/Bungabesar.png" alt="" style="top:70%;right:50%;width:9vw;--r:7deg;--d:14s;--dl:-5s">
+      <img class="fl" src="Assets/Page3/Bunga2.png" alt="" style="top:91%;right:16%;width:5vw;--r:-16deg;--d:11s;--dl:-9s">
     </div>
   </div>
-  <!-- Ganti gambar dengan menimpa file di folder assets/ (nama sama), atau ubah src di tag <img> -->
   
-  <!-- Intro amplop -->
   <div id="env-inside" class="env-layer" style="z-index:40" aria-hidden="true"><div class="env-box env-inside"></div></div>
   <div id="env-pocket" class="env-layer" style="z-index:50" aria-hidden="true"><img class="env-box env-pocket" src="Assets/Opening/Bawah.png" alt="" draggable="false"></div>
   <div id="env-flap" class="env-layer" style="z-index:60" aria-hidden="true"><img class="env-box env-flap" src="Assets/Opening/Atas.png" alt="" draggable="false"></div>
@@ -210,72 +190,70 @@
   </button>
   <section id="page1" class="page">
     <main class="stage">
-    <img src="Assets/page1/Bungakecil.png" alt="" class="abs" style="left:35%;top:2.9%;width:41.3%">
+    <img src="Assets/Page1/Bungakecil.png" alt="" class="abs" style="left:35%;top:2.9%;width:41.3%">
 
     <p class="abs font-['Marcellus',serif] text-[#2b2b2b] tracking-wide whitespace-nowrap"
        style="left:15.5%;top:16.1%;font-size:4.1cqw">A JOURNEY BEGIN</p>
 
-    <img src="Assets/page1/Alna&Anjar.png" alt="Anjar &amp; Alna" class="abs" style="left:6%;top:20.2%;width:64.4%">
+    <img src="Assets/Page1/Alna&Anjar.png" alt="Anjar &amp; Alna" class="abs" style="left:6%;top:20.2%;width:64.4%">
 
-    <img src="Assets/page1/Katakata.png" alt="We invite you to be part of our special day and celebrate this beautiful moment with us" class="abs" style="left:8.65%;top:47.4%;width:58%">
+    <img src="Assets/Page1/Katakata.png" alt="We invite you to be part of our special day and celebrate this beautiful moment with us" class="abs" style="left:8.65%;top:47.4%;width:58%">
 
-    <img src="Assets/page1/Bungabesar.png" alt="" class="abs" style="left:7.9%;top:58.1%;width:60.4%">
+    <img src="Assets/Page1/Bungabesar.png" alt="" class="abs" style="left:7.9%;top:58.1%;width:60.4%">
 
     <button type="button" id="btn-play" aria-label="Buka undangan" class="play abs rounded-full flex items-center justify-center"
             style="left:52.2%;top:66.8%;width:17.8%;aspect-ratio:1">
       <svg viewBox="0 0 24 24" class="w-[42%] h-[42%] ml-[6%]" fill="#fff" aria-hidden="true"><path d="M5 2.5v19a1 1 0 0 0 1.5.86l16-9.5a1 1 0 0 0 0-1.72l-16-9.5A1 1 0 0 0 5 2.5z"/></svg>
     </button>
 
-    <img src="Assets/page1/Framekanan.png" alt="" class="abs right-0 top-0 h-full" style="width:25.7%">
+    <img src="Assets/Page1/Framekanan.png" alt="" class="abs right-0 top-0 h-full" style="width:25.7%">
   </main>
   </section>
   <section id="page2" class="page" hidden>
     <main class="stage2">
-      <!-- bunga tulip samar di background -->
-      <img src="Assets/page2/Bungabackground.png" alt="" class="abs" style="left:-3.8%;top:27.9%;width:67%">
-      <img src="Assets/page2/Bungabackground.png" alt="" class="abs" style="left:36.8%;top:2%;width:67%;transform:scaleX(-1)">
+      <img src="Assets/Page2/Bungabackground.png" alt="" class="abs" style="left:-3.8%;top:27.9%;width:67%">
+      <img src="Assets/Page2/Bungabackground.png" alt="" class="abs" style="left:36.8%;top:2%;width:67%;transform:scaleX(-1)">
 
-      <!-- ornamen sudut -->
-      <img src="Assets/page2/Framesudut.png" alt="" class="abs" style="left:63.9%;top:.1%;width:36.4%">
-      <img src="Assets/page2/Framesudut.png" alt="" class="abs" style="left:.6%;top:.1%;width:36.4%;transform:scaleX(-1)">
-      <img src="Assets/page2/Framesudut.png" alt="" class="abs" style="left:.6%;top:84.7%;width:36.4%;transform:scale(-1,-1)">
-      <img src="Assets/page2/Framesudut.png" alt="" class="abs" style="left:63.9%;top:84.7%;width:36.4%;transform:scaleY(-1)">
+      <img src="Assets/Page2/Framesudut.png" alt="" class="abs" style="left:63.9%;top:.1%;width:36.4%">
+      <img src="Assets/Page2/Framesudut.png" alt="" class="abs" style="left:.6%;top:.1%;width:36.4%;transform:scaleX(-1)">
+      <img src="Assets/Page2/Framesudut.png" alt="" class="abs" style="left:.6%;top:84.7%;width:36.4%;transform:scale(-1,-1)">
+      <img src="Assets/Page2/Framesudut.png" alt="" class="abs" style="left:63.9%;top:84.7%;width:36.4%;transform:scaleY(-1)">
 
-      <img src="Assets/page2/Doaatas.png" alt="Bismillahirrahmanirrahim. Dengan memohon rahmat dan ridho Allah SWT, insyaa Allah kami akan menyelenggarakan acara pernikahan" class="abs rise" style="left:9.7%;top:.4%;width:80.7%">
+      <img src="Assets/Page2/Doaatas.png" alt="Bismillahirrahmanirrahim. Dengan memohon rahmat dan ridho Allah SWT, insyaa Allah kami akan menyelenggarakan acara pernikahan" class="abs rise" style="left:9.7%;top:.4%;width:80.7%">
 
-      <img src="Assets/page2/Fotoanjar.png" alt="Foto Anjar" class="abs rise" style="left:3.2%;top:13.8%;width:45.5%;animation-delay:calc(var(--anim-rise-step)*1)">
-      <img src="Assets/page2/Anjar.png" alt="Anjar" class="abs rise" style="left:57.3%;top:21.2%;width:28%;animation-delay:calc(var(--anim-rise-step)*2)">
-      <img src="Assets/page2/Anjardetail.png" alt="Rifky Anjar Fadhilah, putra pertama Bapak dan Ibu Didin Nuryadin dan Tine Marliana" class="abs rise" style="left:48.1%;top:27.7%;width:44.3%;animation-delay:calc(var(--anim-rise-step)*3)">
+      <img src="Assets/Page2/Fotoanjar.png" alt="Foto Anjar" class="abs rise" style="left:3.2%;top:13.8%;width:45.5%;animation-delay:calc(var(--anim-rise-step)*1)">
+      <img src="Assets/Page2/Anjar.png" alt="Anjar" class="abs rise" style="left:57.3%;top:21.2%;width:28%;animation-delay:calc(var(--anim-rise-step)*2)">
+      <img src="Assets/Page2/Anjardetail.png" alt="Rifky Anjar Fadhilah, putra pertama Bapak dan Ibu Didin Nuryadin dan Tine Marliana" class="abs rise" style="left:48.1%;top:27.7%;width:44.3%;animation-delay:calc(var(--anim-rise-step)*3)">
 
-      <img src="Assets/page2/Fotoalna.png" alt="Foto Alna" class="abs rise" style="left:53.7%;top:37.6%;width:45.7%;animation-delay:calc(var(--anim-rise-step)*4)">
-      <img src="Assets/page2/Alna.png" alt="Alna" class="abs rise" style="left:15.3%;top:45.9%;width:24.2%;animation-delay:calc(var(--anim-rise-step)*5)">
-      <img src="Assets/page2/Alnadetail.png" alt="Sharah Denisya T.B, putri pertama Bapak dan Ibu Budimansyah dan Reny Listiani" class="abs rise" style="left:7.9%;top:51.7%;width:39.6%;animation-delay:calc(var(--anim-rise-step)*6)">
+      <img src="Assets/Page2/Fotoalna.png" alt="Foto Alna" class="abs rise" style="left:53.7%;top:37.6%;width:45.7%;animation-delay:calc(var(--anim-rise-step)*4)">
+      <img src="Assets/Page2/Alna.png" alt="Alna" class="abs rise" style="left:15.3%;top:45.9%;width:24.2%;animation-delay:calc(var(--anim-rise-step)*5)">
+      <img src="Assets/Page2/Alnadetail.png" alt="Sharah Denisya T.B, putri pertama Bapak dan Ibu Budimansyah dan Reny Listiani" class="abs rise" style="left:7.9%;top:51.7%;width:39.6%;animation-delay:calc(var(--anim-rise-step)*6)">
 
-      <img src="Assets/page2/Bungatengah.png" alt="" class="abs rise" style="left:29.6%;top:66.2%;width:41%;animation-delay:calc(var(--anim-rise-step)*7)">
-      <img src="Assets/page2/Surat.png" alt="QS Ar-Rum ayat 21: Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa cinta dan kasih sayang." class="abs rise" style="left:11.8%;top:76.4%;width:76.1%;animation-delay:calc(var(--anim-rise-step)*8)">
+      <img src="Assets/Page2/Bungatengah.png" alt="" class="abs rise" style="left:29.6%;top:66.2%;width:41%;animation-delay:calc(var(--anim-rise-step)*7)">
+      <img src="Assets/Page2/Surat.png" alt="QS Ar-Rum ayat 21: Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa cinta dan kasih sayang." class="abs rise" style="left:11.8%;top:76.4%;width:76.1%;animation-delay:calc(var(--anim-rise-step)*8)">
     </main>
     <section class="stage3" aria-label="Akad nikah">
-      <img src="Assets/page3/Surat.png" alt="" class="abs" style="left:41.9%;top:3.2%;width:51.5%">
-      <img src="Assets/page3/Kalender.png" alt="Kalender Januari 2027, tanggal 24 dilingkari" class="abs" style="left:6.4%;top:16.1%;width:69.2%">
-      <img src="Assets/page3/Bunga1.png" alt="" class="abs" style="left:30.4%;top:6.3%;width:27.5%">
-      <img src="Assets/page3/Savethedate.png" alt="Save The Date" class="abs reveal" style="left:6.1%;top:5%;width:28.8%">
+      <img src="Assets/Page3/Surat.png" alt="" class="abs" style="left:41.9%;top:3.2%;width:51.5%">
+      <img src="Assets/Page3/Kalender.png" alt="Kalender Januari 2027, tanggal 24 dilingkari" class="abs" style="left:6.4%;top:16.1%;width:69.2%">
+      <img src="Assets/Page3/Bunga1.png" alt="" class="abs" style="left:30.4%;top:6.3%;width:27.5%">
+      <img src="Assets/Page3/Savethedate.png" alt="Save The Date" class="abs reveal" style="left:6.1%;top:5%;width:28.8%">
 
-      <img src="Assets/page3/Foto.png" alt="Foto Anjar dan Alna saat mendaki" class="abs reveal" style="left:66.41%;top:15.02%;width:33.59%">
-      <img src="Assets/page3/Bunga2.png" alt="" class="abs" style="left:65%;top:22.9%;width:34.4%">
+      <img src="Assets/Page3/Foto.png" alt="Foto Anjar dan Alna saat mendaki" class="abs reveal" style="left:66.41%;top:15.02%;width:33.59%">
+      <img src="Assets/Page3/Bunga2.png" alt="" class="abs" style="left:65%;top:22.9%;width:34.4%">
 
-      <img src="Assets/page3/Bunga3.png" alt="" class="abs reveal" style="left:32.2%;top:37.4%;width:36.6%">
-      <img src="Assets/page3/Akadnikah.png" alt="Akad Nikah" class="abs reveal" style="left:23.9%;top:44.4%;width:52.7%">
-      <img src="Assets/page3/Tanggal.png" alt="Minggu, 24 Januari 2027" class="abs reveal" style="left:20.5%;top:48.4%;width:60.9%">
-      <img src="Assets/page3/Tempatwaktu.png" alt="Tempat: Masjid Baiturrahman Grand Galaxy City, Jl. Taman Agave 8, Jaka Setia, Kec. Bekasi Selatan. Waktu: 08.00 WIB" class="abs reveal" style="left:9.2%;top:74%;width:82.2%">
+      <img src="Assets/Page3/Bunga3.png" alt="" class="abs reveal" style="left:32.2%;top:37.4%;width:36.6%">
+      <img src="Assets/Page3/Akadnikah.png" alt="Akad Nikah" class="abs reveal" style="left:23.9%;top:44.4%;width:52.7%">
+      <img src="Assets/Page3/Tanggal.png" alt="Minggu, 24 Januari 2027" class="abs reveal" style="left:20.5%;top:48.4%;width:60.9%">
+      <img src="Assets/Page3/Tempatwaktu.png" alt="Tempat: Masjid Baiturrahman Grand Galaxy City, Jl. Taman Agave 8, Jaka Setia, Kec. Bekasi Selatan. Waktu: 08.00 WIB" class="abs reveal" style="left:9.2%;top:74%;width:82.2%">
 
       <button type="button" class="btn-map reveal" id="btn-map">Peta Lokasi</button>
     </section>
     <section class="stage4" aria-label="Kisah kami dan galeri">
-      <img src="Assets/page4/Rumbaiatas.png" alt="" class="abs" style="left:0.00%;top:0.00%;width:100.00%" loading="lazy">
-      <img src="Assets/page4/Kisahkami.png" alt="Kisah Kami" class="abs reveal" style="left:18.58%;top:3.86%;width:61.20%" loading="lazy">
-      <img src="Assets/page4/Foto1.png" alt="Foto teman-teman sekelas saat SMA" class="abs reveal" style="left:0.00%;top:6.75%;width:58.40%" loading="lazy">
-      <img src="Assets/page4/2014.png" alt="2014" class="abs reveal" style="left:65.14%;top:8.54%;width:20.61%" loading="lazy">
-      <img src="Assets/page4/Surat1.png" alt="2014: Pertama kali bertemu saat kelas 10 SMA. Kala itu, kami sesekali berbincang dan terlibat dalam kelas yang sama. Setelah lulus, kami menempuh jalan masing-masing, sesekali menyapa dan bertukar kabar melalui media sosial." class="abs reveal" style="left:32.82%;top:12.23%;width:67.18%" loading="lazy">
+      <img src="Assets/Page4/Rumbaiatas.png" alt="" class="abs" style="left:0.00%;top:0.00%;width:100.00%" loading="lazy">
+      <img src="Assets/Page4/Kisahkami.png" alt="Kisah Kami" class="abs reveal" style="left:18.58%;top:3.86%;width:61.20%" loading="lazy">
+      <img src="Assets/Page4/Foto1.png" alt="Foto teman-teman sekelas saat SMA" class="abs reveal" style="left:0.00%;top:6.75%;width:58.40%" loading="lazy">
+      <img src="Assets/Page4/2014.png" alt="2014" class="abs reveal" style="left:65.14%;top:8.54%;width:20.61%" loading="lazy">
+      <img src="Assets/Page4/Surat1.png" alt="2014: Pertama kali bertemu saat kelas 10 SMA. Kala itu, kami sesekali berbincang dan terlibat dalam kelas yang sama. Setelah lulus, kami menempuh jalan masing-masing, sesekali menyapa dan bertukar kabar melalui media sosial." class="abs reveal" style="left:32.82%;top:12.23%;width:67.18%" loading="lazy">
       <svg class="abs reveal" style="left:64.9%;top:11.25%;width:18.4%" viewBox="0 0 145 122" aria-hidden="true">
         <defs>
           <linearGradient id="clipG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3b2a6"/><stop offset=".55" stop-color="#a98678"/><stop offset="1" stop-color="#8a6a5f"/></linearGradient>
@@ -290,19 +268,19 @@
           <path d="M8 90 H138" stroke="#e3c8be" stroke-width="2" opacity=".55"/>
         </g>
       </svg>
-      <img src="Assets/page4/2024.png" alt="2024" class="abs reveal" style="left:1.78%;top:18.63%;width:36.64%" loading="lazy">
-      <img src="Assets/page4/Surat2.png" alt="2024: Delapan tahun berlalu, kami kembali dipertemukan. Berawal dari obrolan sederhana dan waktu yang kami habiskan bersama, kami mulai saling mengenal lebih dalam sebagai dua pribadi yang telah tumbuh dan dewasa." class="abs reveal" style="left:0.00%;top:22.66%;width:63.10%" loading="lazy">
-      <img src="Assets/page4/Foto2.png" alt="Foto pendakian Anjar dan Alna" class="abs reveal" style="left:53.18%;top:21.86%;width:46.82%" loading="lazy">
-      <img src="Assets/page4/2025.png" alt="2025" class="abs reveal" style="left:22.14%;top:32.18%;width:41.09%" loading="lazy">
-      <img src="Assets/page4/Foto3.png" alt="2025: Pada 2025, kami memutuskan untuk memulai perjalanan bersama. Seiring waktu, kami semakin yakin bahwa kami memiliki kesamaan dalam nilai, pandangan hidup, dan cita-cita." class="abs reveal" style="left:-5.60%;top:35.18%;width:107.38%" loading="lazy">
-      <img src="Assets/page4/2026.png" alt="2026" class="abs reveal" style="left:60.81%;top:52.36%;width:39.06%" loading="lazy">
-      <img src="Assets/page4/Surat3.png" alt="2026: Dengan keyakinan yang semakin kuat, kami melangkah ke jenjang yang lebih serius dengan mempertemukan kedua keluarga dan memohon doa serta restu. Kini, kami siap membuka lembaran baru dan menapaki perjalanan hidup bersama." class="abs reveal" style="left:0.00%;top:54.15%;width:63.87%" loading="lazy">
-      <img src="Assets/page4/Foto4.png" alt="Foto pertemuan kedua keluarga" class="abs reveal" style="left:54.20%;top:55.42%;width:49.62%" loading="lazy">
-      <img src="Assets/page4/Klip.png" alt="" class="abs" style="left:0.00%;top:66.03%;width:100.00%" loading="lazy">
-      <img src="Assets/page4/OurLittle.png" alt="Our Little Gallery" class="abs reveal" style="left:0.00%;top:70.52%;width:94.40%" loading="lazy">
-      <img src="Assets/page4/Foto5.png" alt="Galeri foto Anjar dan Alna" class="abs reveal" style="left:-5.60%;top:74.57%;width:108.52%;max-width:none" loading="lazy">
-      <img src="Assets/page4/Foto6.png" alt="Galeri foto Anjar dan Alna" class="abs reveal" style="left:-0.76%;top:85.87%;width:105.60%;max-width:none" loading="lazy">
-      <img src="Assets/page4/Rumbaibawah.png" alt="" class="abs" style="left:0.00%;top:98.27%;width:100.00%" loading="lazy">
+      <img src="Assets/Page4/2024.png" alt="2024" class="abs reveal" style="left:1.78%;top:18.63%;width:36.64%" loading="lazy">
+      <img src="Assets/Page4/Surat2.png" alt="2024: Delapan tahun berlalu, kami kembali dipertemukan. Berawal dari obrolan sederhana dan waktu yang kami habiskan bersama, kami mulai saling mengenal lebih dalam sebagai dua pribadi yang telah tumbuh dan dewasa." class="abs reveal" style="left:0.00%;top:22.66%;width:63.10%" loading="lazy">
+      <img src="Assets/Page4/Foto2.png" alt="Foto pendakian Anjar dan Alna" class="abs reveal" style="left:53.18%;top:21.86%;width:46.82%" loading="lazy">
+      <img src="Assets/Page4/2025.png" alt="2025" class="abs reveal" style="left:22.14%;top:32.18%;width:41.09%" loading="lazy">
+      <img src="Assets/Page4/Foto3.png" alt="2025: Pada 2025, kami memutuskan untuk memulai perjalanan bersama. Seiring waktu, kami semakin yakin bahwa kami memiliki kesamaan dalam nilai, pandangan hidup, dan cita-cita." class="abs reveal" style="left:-5.60%;top:35.18%;width:107.38%" loading="lazy">
+      <img src="Assets/Page4/2026.png" alt="2026" class="abs reveal" style="left:60.81%;top:52.36%;width:39.06%" loading="lazy">
+      <img src="Assets/Page4/Surat3.png" alt="2026: Dengan keyakinan yang semakin kuat, kami melangkah ke jenjang yang lebih serius dengan mempertemukan kedua keluarga dan memohon doa serta restu. Kini, kami siap membuka lembaran baru dan menapaki perjalanan hidup bersama." class="abs reveal" style="left:0.00%;top:54.15%;width:63.87%" loading="lazy">
+      <img src="Assets/Page4/Foto4.png" alt="Foto pertemuan kedua keluarga" class="abs reveal" style="left:54.20%;top:55.42%;width:49.62%" loading="lazy">
+      <img src="Assets/Page4/Klip.png" alt="" class="abs" style="left:0.00%;top:66.03%;width:100.00%" loading="lazy">
+      <img src="Assets/Page4/OurLittle.png" alt="Our Little Gallery" class="abs reveal" style="left:0.00%;top:70.52%;width:94.40%" loading="lazy">
+      <img src="Assets/Page4/Foto5.png" alt="Galeri foto Anjar dan Alna" class="abs reveal" style="left:-5.60%;top:74.57%;width:108.52%;max-width:none" loading="lazy">
+      <img src="Assets/Page4/Foto6.png" alt="Galeri foto Anjar dan Alna" class="abs reveal" style="left:-0.76%;top:85.87%;width:105.60%;max-width:none" loading="lazy">
+      <img src="Assets/Page4/Rumbaibawah.png" alt="" class="abs" style="left:0.00%;top:98.27%;width:100.00%" loading="lazy">
     </section>
     <section class="stage5" aria-label="Kehadiran, ucapan, dan tanda kasih">
       <img src="Assets/Page5/Kehadiran.png" alt="Kehadiran &amp; Ucapan" class="abs reveal" style="left:7.51%;top:2.38%;width:86.13%" loading="lazy">
@@ -325,7 +303,6 @@
       <img src="Assets/Ending/Bunga.png" alt="" class="abs reveal" style="left:70.23%;top:0;width:29.77%" loading="lazy">
       <img src="Assets/Ending/Bunga.png" alt="" class="abs reveal" style="left:.38%;top:67.62%;width:29.77%;scale:-1 1" loading="lazy">
       <img src="Assets/Ending/Seeyou.png" alt="See You There!" class="abs reveal" style="left:21.25%;top:23.63%;width:58.78%" loading="lazy">
-      <!-- Ganti tanggal/jam target di data-target (format: TAHUN-BULAN-TANGGALTJAM:MENIT:DETIK+07:00 untuk WIB) -->
       <div id="countdown" class="countdown reveal" role="timer" aria-label="Hitung mundur menuju akad nikah" data-target="2027-01-24T08:00:00+07:00">
         <div class="cd-unit"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl">Hari</span></div><span class="cd-sep">:</span>
         <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Jam</span></div><span class="cd-sep">:</span>
@@ -342,27 +319,24 @@
       if(busy)return;busy=true;
       var out=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--anim-page-out'))*1000||650;
       var inn=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--anim-page-in'))*1000||900;
-      p1.classList.add('leaving');          // page 1 memudar + sedikit membesar
-      if(veil)veil.classList.add('on');     // (mobile) layar memudar ke hijau
+      p1.classList.add('leaving');
+      if(veil)veil.classList.add('on');
       setTimeout(function(){
         p1.hidden=true;
         document.body.setAttribute('data-page','2');
         p2.hidden=false;
         window.scrollTo(0,0);
-        p2.classList.add('entering');       // page 2 masuk dari bawah sambil memudar masuk
+        p2.classList.add('entering');
         if(veil)veil.classList.remove('on');
         setTimeout(function(){p2.classList.remove('entering')},inn+100);
       },out);
     });
   })();
-  // Munculkan elemen page 3-6 saat di-scroll
   (function(){
     var els=document.querySelectorAll('.reveal');
     if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-    // threshold 0: cukup mulai terlihat sedikit (elemen yang masih bergeser turun tetap bisa terdeteksi di dasar halaman)
     var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(e){io.observe(e)});
-    // Cadangan: begitu pengunjung sampai di dasar halaman, semua elemen yang sudah masuk layar pasti dimunculkan
     function atBottom(){return window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-4}
     function flush(){
       if(!atBottom())return;
@@ -375,7 +349,6 @@
     window.addEventListener('resize',flush);
   })();
 
-  // Page 5: tombol Copy (sekali tekan langsung menyalin nomor rekening)
   (function(){
     function fallbackCopy(t){
       var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
@@ -404,7 +377,6 @@
     if(rsvp)rsvp.addEventListener('click',function(e){if(rsvp.getAttribute('href')==='#')e.preventDefault()});
   })();
 
-  // Musik latar + piringan hitam (tombol on/off)
   (function(){
     var audio=document.getElementById('bgm'),vinyl=document.getElementById('vinyl');
     if(!audio||!vinyl)return;
@@ -426,17 +398,14 @@
       else fadeTo(.85,1500);
     }
     function stop(){wantPlay=false;setUI(false);clearInterval(fadeT);audio.pause()}
-    // dipanggil saat surat dibuka (klik pengunjung, jadi browser mengizinkan suara)
     window.startMusic=function(){if(!started){started=true;play()}};
     vinyl.addEventListener('click',function(){started=true;wantPlay?stop():play()});
-    // jeda saat tab disembunyikan, lanjut lagi saat kembali (kalau musik memang menyala)
     document.addEventListener('visibilitychange',function(){
       if(document.hidden){audio.pause()}
       else if(wantPlay){var p=audio.play();if(p&&p.catch)p.catch(function(){})}
     });
   })();
 
-  // Countdown (hari, jam, menit, detik)
   (function(){
     var el=document.getElementById('countdown');
     if(!el)return;
@@ -453,7 +422,6 @@
     tick();setInterval(tick,1000);
   })();
 
-  // Intro: buka amplop
   (function(){
     var root=document.documentElement,btn=document.getElementById('env-open');
     if(!btn)return;
